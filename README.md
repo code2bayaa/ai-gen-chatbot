@@ -1,20 +1,31 @@
-# Welcome to your CDK TypeScript project
+# 🤖 AI Generative Chatbot with RAG Setup
 
-This is a blank project for CDK development with TypeScript.
+An **easily-deployable Generative AI Chatbot** built with **Python, Java, and TypeScript**, enhanced by **Retrieval-Augmented Generation (RAG)**.  
+This chatbot can ingest documents, perform semantic search, and generate context-aware answers with LLMs.  
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## ✨ Features
+- 🔍 **RAG Pipeline** – Integrates a vector database for document retrieval.
+- 💬 **Generative AI Responses** – Uses OpenAI, Anthropic, or open-source LLMs (LLaMA, Mistral, Falcon).
+- 📑 **Multi-format Document Support** – PDF, DOCX, TXT, Markdown ingestion.
+- 🌐 **Multi-language Implementations**  
+  - **Python** – FastAPI + LangChain/LlamaIndex  
+  - **Java** – Spring Boot + OpenAI4J/Java LLM SDKs  
+  - **TypeScript** – Node.js/Express + LangChain.js  
+- 🚀 **Easy Deployment** – Dockerized, works on AWS, GCP, or local environments.
+- 🧩 **Extensible Agent Setup** – Plug in tools like web search, SQL, or custom APIs.
+- 🔐 **Authentication Ready** – Supports API key protection and JWT-based auth.
 
-## Useful commands
+---
 
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `npx cdk deploy`  deploy this stack to your default AWS account/region
-* `npx cdk diff`    compare deployed stack with current state
-* `npx cdk synth`   emits the synthesized CloudFormation template
-
-## Deployment Instructions:
-
-1. Change the constants in lib/constants.ts!
-2. Deploy with `npm run build && npx cdk deploy [stack name from constants.ts]`
-3. Configure Cognito using the CDK outputs
+## 🏗️ Architecture
+```mermaid
+flowchart TD
+    User[User Input] --> UI[Chat UI (React/CLI)]
+    UI --> API[API Layer (Python/Java/TypeScript)]
+    API --> RAG[RAG Engine]
+    RAG --> VectorDB[(Vector Database)]
+    RAG --> LLM[LLM Provider (OpenAI/LLaMA/Mistral)]
+    VectorDB --> RAG
+    LLM --> API
+    API --> Response[Contextual AI Response]
+    Response --> UI
